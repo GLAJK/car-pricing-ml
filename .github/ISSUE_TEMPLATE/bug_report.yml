@@ -1,0 +1,61 @@
+name: Bug report
+description: Something failed or behaved unexpectedly
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. A few details make it much easier to reproduce.
+
+        For security issues, please do **not** use this form: see the security policy instead.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `uv run car-pricing-ml --version`
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Python version and operating system
+      placeholder: e.g. Python 3.14.6 on Ubuntu 24.04
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it go wrong?
+      options:
+        - car-pricing-ml train
+        - car-pricing-ml predict
+        - car-pricing-ml app (Streamlit)
+        - Tests
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you run, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Terminal output
+      description: Paste the full output, including the error message.
+      render: shell
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues for this problem.
+          required: true

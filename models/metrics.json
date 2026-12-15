@@ -1,0 +1,17 @@
+{
+  "r2": 0.9672893612769147,
+  "mae_egp": 45171.86722971054,
+  "rmse_egp": 91897.83332983087,
+  "mape_pct": 4.4127128635876725,
+  "best_params": {
+    "model__regressor__subsample": 0.9,
+    "model__regressor__n_estimators": 800,
+    "model__regressor__min_samples_leaf": 3,
+    "model__regressor__max_depth": 3,
+    "model__regressor__learning_rate": 0.1
+  },
+  "train_rows": 2000,
+  "test_rows": 500,
+  "within_band_pct": 59.599999999999994,
+  "within_10pct_pct": 93.4
+}

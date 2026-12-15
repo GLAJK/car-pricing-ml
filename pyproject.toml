@@ -1,0 +1,56 @@
+[project]
+name = "car-pricing-ml"
+version = "1.0.0"
+description = "Estimate fair market prices for used cars in Egypt with gradient boosting, from the command line or a Streamlit app."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Mohamed Allam", email = "233957208+GLAJK@users.noreply.github.com" }
+]
+keywords = ["machine-learning", "scikit-learn", "streamlit", "regression", "car-prices", "egypt"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.14"
+dependencies = [
+    "joblib>=1.6.0",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.10.0",
+    "streamlit>=1.68.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/GLAJK/car-pricing-ml"
+Issues = "https://github.com/GLAJK/car-pricing-ml/issues"
+Changelog = "https://github.com/GLAJK/car-pricing-ml/blob/main/CHANGELOG.md"
+
+[project.scripts]
+car-pricing-ml = "car_pricing_ml.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "matplotlib>=3.11.2",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "app"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
